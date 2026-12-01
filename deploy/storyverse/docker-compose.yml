@@ -30,6 +30,12 @@ services:
     restart: unless-stopped
     mem_limit: 768m
     cpus: 1.0
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 90s
     environment:
       PORT: 8080
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-storyverse}

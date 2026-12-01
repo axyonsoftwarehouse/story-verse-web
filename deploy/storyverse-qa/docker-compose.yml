@@ -36,6 +36,12 @@ services:
     restart: unless-stopped
     mem_limit: 512m
     cpus: 0.5
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 90s
     environment:
       PORT: 8080
       SPRING_DATASOURCE_URL: jdbc:postgresql://qa-db:5432/${POSTGRES_DB}
