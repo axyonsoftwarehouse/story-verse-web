@@ -25,7 +25,16 @@ api.storyverse.2.29.42.104.sslip.io {
         Referrer-Policy no-referrer
         Strict-Transport-Security "max-age=31536000"
     }
-    reverse_proxy storyverse-api-1:8080
+    reverse_proxy storyverse-api-1:8080 {
+        health_uri /api/v1/health/ready
+        health_interval 2s
+        health_timeout 3s
+        health_status 200
+        health_fails 1
+        health_passes 1
+        max_fails 1
+        fail_duration 15s
+    }
 }
 
 # ── Storyverse (novo) ───────────────────────────────────────────────
@@ -138,7 +147,16 @@ api.qa.storyverse.2.29.42.104.sslip.io {
         Strict-Transport-Security "max-age=31536000"
         X-Robots-Tag "noindex, nofollow"
     }
-    reverse_proxy storyverse-qa-api-1:8080
+    reverse_proxy storyverse-qa-api-1:8080 {
+        health_uri /api/v1/health/ready
+        health_interval 2s
+        health_timeout 3s
+        health_status 200
+        health_fails 1
+        health_passes 1
+        max_fails 1
+        fail_duration 15s
+    }
 }
 
 # ── Storyverse QA — site ────────────────────────────────────────────
